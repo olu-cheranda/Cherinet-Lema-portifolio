@@ -1,0 +1,152 @@
+/* ========== LOGIN / SETUP ========== */
+.login-body { min-height: 100vh; display: grid; place-items: center; background: var(--beige); padding: 1rem; }
+.login-box { width: min(420px, 100%); background: var(--ivory); padding: 3rem 2.5rem; }
+.login-box h1 { font-size: 2.4rem; margin-bottom: 1.5rem; }
+.login-box .muted { margin-bottom: 1.5rem; }
+.login-box .alert { margin-bottom: 1rem; }
+.back-link { margin-top: 1.5rem; font-size: .85rem; }
+
+/* ========== ADMIN LAYOUT ========== */
+.admin { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; background: #f3f0ea; }
+.admin-side {
+  background: var(--charcoal); color: var(--ivory);
+  padding: 2rem 1.5rem; display: flex; flex-direction: column; gap: 2rem;
+  position: sticky; top: 0; height: 100vh;
+}
+.admin-brand { letter-spacing: .25em; font-size: .75rem; line-height: 1.8; }
+.admin-side nav { display: grid; gap: .3rem; flex: 1; align-content: start; }
+.admin-side nav a { padding: .6rem .8rem; font-size: .85rem; opacity: .75; border-left: 2px solid transparent; }
+.admin-side nav a:hover, .admin-side nav a.active { opacity: 1; border-color: var(--ivory); background: #2b2b2b; }
+.logout { background: none; border: 1px solid #555; color: var(--ivory); padding: .7rem; cursor: pointer; font: inherit; font-size: .8rem; width: 100%; }
+.logout:hover { background: var(--ivory); color: var(--charcoal); }
+
+.admin-main { padding: 3rem 4vw; min-width: 0; }
+.admin-main h1 { font-size: 2.6rem; margin-bottom: .3rem; }
+.admin-main h2 { font-size: 1.8rem; margin: 2.5rem 0 1rem; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem; margin-top: 2rem; }
+.stat { background: var(--ivory); padding: 1.5rem; border-left: 3px solid var(--charcoal); }
+.stat strong { display: block; font-family: var(--serif); font-size: 2.8rem; line-height: 1; font-weight: 500; }
+.stat span { font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--grey); }
+
+.admin-table { width: 100%; border-collapse: collapse; background: var(--ivory); font-size: .9rem; }
+.admin-table th, .admin-table td { padding: .8rem 1rem; text-align: left; border-bottom: 1px solid var(--line); }
+.admin-table th { font-size: .65rem; letter-spacing: .2em; text-transform: uppercase; color: var(--grey); font-weight: 400; }
+.admin-table tr.unread td { font-weight: 500; }
+
+@media (max-width: 800px) {
+  .admin { grid-template-columns: 1fr; }
+  .admin-side { position: static; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 1rem; }
+  .admin-side nav { display: flex; flex: 1 1 100%; order: 3; flex-wrap: wrap; }
+}
+/* ========== ADMIN: lists, forms, gallery ========== */
+.admin-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.admin-head h1 { margin: 0; }
+
+.thumb-cell { width: 70px; }
+.thumb-cell img { width: 60px; height: 45px; object-fit: cover; }
+.no-thumb { color: var(--grey); }
+.actions { display: flex; gap: 1rem; align-items: center; white-space: nowrap; }
+.actions a { border-bottom: 1px solid currentColor; font-size: .85rem; }
+.actions form, .admin-table form { display: inline; }
+.link-danger { background: none; border: 0; color: #b3402f; cursor: pointer; font: inherit; font-size: .85rem; border-bottom: 1px solid currentColor; padding: 0; }
+.pill { border: 1px solid var(--line); background: none; padding: .2rem .8rem; cursor: pointer; font: inherit; font-size: .8rem; }
+.pill.on { background: var(--charcoal); color: var(--ivory); border-color: var(--charcoal); }
+
+.panel { background: var(--ivory); padding: 2rem; margin-bottom: 2rem; }
+.admin-form { display: grid; gap: 1.3rem; }
+.admin-form label { display: grid; gap: .4rem; font-size: .7rem; letter-spacing: .15em; text-transform: uppercase; color: var(--grey); }
+.admin-form label small { text-transform: none; letter-spacing: 0; }
+.admin-form input[type=text], .admin-form input[type=number], .admin-form input[type=email],
+.admin-form input[type=password],
+.admin-form input[type=file], .admin-form select, .admin-form textarea {
+  font: inherit; font-size: .95rem; letter-spacing: normal; text-transform: none; color: var(--charcoal);
+  background: #fff; border: 1px solid var(--line); padding: .7rem .8rem; width: 100%; border-radius: 0;
+}
+.admin-form textarea { resize: vertical; }
+.admin-form .check { display: flex; align-items: center; gap: .6rem; text-transform: none; letter-spacing: 0; font-size: .95rem; color: var(--charcoal); }
+.admin-form .check input { width: auto; }
+.admin-form .btn { justify-self: start; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.3rem; }
+.cover-preview { width: 260px; max-width: 100%; }
+.dynamic-link-section {
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+}
+.dynamic-link-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.dynamic-link-head h3 {
+  margin: 0 0 .25rem;
+  color: var(--charcoal);
+  font-size: 1.25rem;
+}
+.dynamic-link-head p {
+  color: var(--grey);
+  font-size: .85rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.dynamic-link-rows {
+  display: grid;
+  gap: .8rem;
+}
+.dynamic-link-row {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr auto;
+  gap: .8rem;
+  align-items: end;
+  padding: 1rem;
+  background: #f8f5ef;
+  border-left: 3px solid var(--accent);
+}
+.remove-link {
+  padding: .65rem .9rem;
+  border: 1px solid #b3402f;
+  background: transparent;
+  color: #b3402f;
+  cursor: pointer;
+  font: inherit;
+  font-size: .78rem;
+}
+.remove-link:hover { background: #b3402f; color: #fff; }
+
+.admin-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.2rem; }
+.g-item { background: var(--ivory); padding: .8rem; position: relative; display: grid; gap: .6rem; align-content: start; }
+.g-item img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+.g-item form:first-of-type { display: grid; grid-template-columns: 1fr 70px; gap: .4rem; }
+.g-item form:first-of-type input[type=text], .g-item form:first-of-type select { grid-column: 1 / -1; }
+.g-item select, .g-item input { font: inherit; font-size: .85rem; padding: .45rem; border: 1px solid var(--line); background: #fff; width: 100%; }
+.g-actions { display: flex; justify-content: space-between; gap: .5rem; }
+.mini { font: inherit; font-size: .75rem; padding: .4rem .8rem; background: var(--charcoal); color: var(--ivory); border: 0; cursor: pointer; }
+.mini.danger { background: #b3402f; }
+.badge { position: absolute; top: 1.2rem; left: 1.2rem; background: var(--charcoal); color: #fff; font-size: .65rem; letter-spacing: .15em; text-transform: uppercase; padding: .2rem .6rem; }
+
+@media (max-width: 800px) {
+  .row2 { grid-template-columns: 1fr; }
+  .dynamic-link-head { flex-direction: column; }
+  .dynamic-link-row { grid-template-columns: 1fr; }
+}
+/* ========== ADMIN: nav count, messages ========== */
+.admin-side nav a .count { background: #fff; color: var(--charcoal); font-size: .65rem; padding: .05rem .5rem; border-radius: 10px; margin-left: .4rem; }
+.msg-view h2 { font-size: 2rem; margin: .3rem 0 1rem; }
+.msg-body { background: #fff; border: 1px solid var(--line); padding: 1.2rem; margin: 1.2rem 0 1.5rem; white-space: normal; }
+.msg-view .btn-row form { display: inline; }
+.msg-view .btn-row .btn { cursor: pointer; background-clip: padding-box; }
+/* ========== ADMIN COLOR MATCH ========== */
+.admin { background: #f1ebdf; color: var(--text); }
+.admin-main h1, .admin-main h2 { color: var(--charcoal); }
+.admin-side { background: var(--deep); }
+.admin-side nav a:hover, .admin-side nav a.active { background: var(--charcoal); border-color: var(--accent-light); }
+.admin-form input[type=text], .admin-form input[type=number], .admin-form input[type=email],
+.admin-form input[type=file], .admin-form select, .admin-form textarea,
+.g-item select, .g-item input { color: var(--text); }
+.stat { border-left-color: var(--accent); }
+.pill.on { background: var(--accent); border-color: var(--accent); }
+.mini { background: var(--charcoal); }
+.badge { background: var(--accent); }
+.login-body { background: var(--sand); }
